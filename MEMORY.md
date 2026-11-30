@@ -15,3 +15,5 @@ See the [memory note format](docs/memory/README.md). Current assignments and acc
 - [Repository-specific skills stay in the repository](docs/memory/skill-location-scope.md)
 
 - [MCP servers live here; any repository may opt in and share one pooled process](docs/memory/mcp-shared-connections.md)
+
+- [Canonical checkout is the Windows clone; new run output goes to the repo's .artifacts](docs/memory/windows-checkout-and-artifacts.md)
