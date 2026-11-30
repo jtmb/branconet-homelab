@@ -6,11 +6,99 @@
 > This file is the current-state summary; read the chronology for how a
 > given piece was built or for exact historical evidence paths.
 
-James authorized moving this project from Codex to OpenCode; this is the
-authoritative working repository (`/home/brajam/repos/branconet-homelab`,
-branch `codex/seerr-cluster-security`). Do not create another checkout. No
-subagents on this project. Disposable outputs stay on the existing H roots
-(100 GB combined repository allowance).
+James authorized moving this project from Codex to OpenCode. **The canonical
+working repository is the Windows checkout**
+`C:\Users\james\OneDrive\Documents\repos\branconet-homelab`, branch
+`codex/seerr-cluster-security` (owner directive, 2026-11-30). The earlier WSL
+checkout `/home/brajam/repos/branconet-homelab` is kept as a read-only
+fallback: do not edit or commit there. No subagents on this project.
+Disposable outputs go to the checkout's `.artifacts/` tree; the `H:`
+`AgentArtifacts` roots are retired for new output (same date).
+
+## 2026-11-30 — Windows checkout and `.artifacts`
+
+Owner directive supersedes the old "one checkout in WSL" and "H roots for
+artifacts" rules. Everything below was verified by the agent on Windows.
+
+**Canonical path.** `C:\Users\james\OneDrive\Documents\repos\branconet-homelab`
+on `codex/seerr-cluster-security`. The previous target `5ef53148` had already
+advanced: the branch tip is `b6f8afbc` ("Resolve PR #32 against main without
+discarding legacy recovery files"), and `5ef53148` is its ancestor. The
+existing clean Windows clone was reused instead of deleting and re-cloning;
+it was on `main` at `9ec161f` with no local work, and the branch was checked
+out from `origin/codex/seerr-cluster-security`.
+
+**Line endings.** The Windows git has `core.autocrlf=true`, which is what
+produced the earlier mass CRLF phantom diffs. A new `.gitattributes` pins
+`* text=auto eol=lf`, repeats LF for `*.sh`, `*.py`, config and Markdown, and
+marks real binaries (`*.png`, `*.tar`, `*.zip`, `*.ext4`, databases) as
+`binary`. PEM/DER files stay text on purpose: they are base64 armour, and
+keeping them text preserves reviewable diffs and path-based ignores. No file
+was renormalised, and the working tree stayed clean after adding it.
+
+**Artifacts.** `.artifacts/README.md` documents the purpose, the
+`runs/<YYYY-MM-DD>-<task>/` layout with `logs/`, `receipts/` and `tmp/`,
+retention, the rule that it replaces the H AgentArtifacts roots, and that
+secrets never go there. `.artifacts/.gitignore` ignores everything except the
+README and itself, so no root `.gitignore` change was needed.
+
+**Python and tooling probes.** `py -3` → Python 3.12.0; `python` → Python
+3.12.0 (same install); `git` → 2.54.0.windows.1; `opencode` is not on `PATH`,
+and the Desktop-staged `opencode-cli.exe` (v2.4.2) under
+`%LOCALAPPDATA%\Programs\ai.opencode.desktop\resources\` answers `mcp list`.
+The `opencode.json` MCP entries therefore use `py -3`.
+
+**What changed in config and guidance.**
+
+- `opencode.json`: all six `mcp.servers` entries use `py -3 -B` and the
+  Windows checkout's absolute paths, keeping `pool`, `protocol: 2026-07-28`,
+  the same order and `disabled: true`. `seerr-inventory` stays disabled.
+  `instructions` now lists repo-relative `RULES.md`, `MEMORY.md` and this
+  handoff; the old `/home/brajam/repos/AGENTS.md` never existed and was
+  dropped.
+- `mcp-servers/README.md` and the five server READMEs: repo-relative
+  commands, a PowerShell connect example, and Windows interpreter probes.
+- Skills: `bortus-local-test` references are repo-relative;
+  `private-chart-delivery` stages publishing under the charts checkout's
+  `.artifacts/local-charts-publisher`, with `CHARTS_CHECKOUT` / `PUBLISH_PYTHON`
+  overrides, in place of the retired H store.
+- `certificate-rotation` tests accept the repo-local `.artifacts` scratch root
+  (legacy H still accepted) instead of demanding H.
+- `docs/operations/DOCKER-H-STORAGE.md` carries a one-line retirement note;
+  the rest of that file stays as the record of where old outputs live.
+
+**Credentials.** The ignored `.env` for `bortus`, `netgear-xr500`,
+`pihole-dns`, `plex-inventory` and `seerr-inventory` was copied file-to-file
+from the WSL checkout (never through stdout) with matching SHA-256 on both
+sides and ACLs restricted to the owner. Nothing was added to git. `bortus`
+also references a kubeconfig outside the server directory
+(`MCP_KUBECONFIG`, `BORTUS_SECRETS_KUBECONFIG`); those host credentials were
+not copied and were not in the repository.
+
+**Verification.** `mcp-servers/_shared/tests` 7/7 OK. `bortus/tests` is
+POSIX-only and now skips with a stated reason on Windows (3 skipped, exit 0;
+full suite still runs under WSL). `opencode mcp list` lists all six servers,
+all `disabled`, including `seerr-inventory`. A harness under
+`.artifacts/runs/2026-11-30-windows-port/` launched the registered
+`py -3 -B ...\pihole-dns\server.py` command and got answers in both eras:
+legacy `initialize` negotiated 2025-06-18, modern `server/discover` returned
+`resultType: complete` with `supportedVersions` starting `2026-07-28`, the
+same 3 tools in both, and `pihole_health` returned live content. The
+`certificate-rotation` test files pass `node --check`; they were not executed
+because `openssl` is not installed on the Windows side.
+
+**Not ported: `agent-browser`.** Its server still lives in the Veyra monorepo
+with a WSL interpreter, and no Windows equivalent exists. Its entry stays in
+`opencode.json`, disabled and unchanged; use it from a WSL session until a
+Windows launcher exists. `bortus` is registered but needs a POSIX host at
+runtime (AF_UNIX Docker socket, `0600` ownership), so connect it from WSL or
+Linux.
+
+**Pushes.** `6c98633b` (gitattributes), `39e81a22` (MCP port, skills, READMEs,
+tests, H note). Tip after push: `39e81a22`, matching
+`git ls-remote origin refs/heads/codex/seerr-cluster-security`. Nothing was
+force-pushed, tagged, or pushed to another branch.
+
 
 ## Start here — checkpoint 2026-11-20
 
