@@ -11,7 +11,15 @@ only the global `wsl-interop` connects automatically. Turn one on for the
 current directory when a task needs it, then off again:
 
 ```sh
+# Linux/WSL
 loc=$(python3 -c "import urllib.parse,os;print(urllib.parse.quote(os.getcwd(),safe=''))")
+opencode api post "/api/experimental/mcp/bortus/connect?location%5Bdirectory%5D=$loc"
+opencode api post "/api/experimental/mcp/bortus/disconnect?location%5Bdirectory%5D=$loc"
+```
+
+```powershell
+# Windows PowerShell
+$loc = [uri]::EscapeDataString((Get-Location).Path)
 opencode api post "/api/experimental/mcp/bortus/connect?location%5Bdirectory%5D=$loc"
 opencode api post "/api/experimental/mcp/bortus/disconnect?location%5Bdirectory%5D=$loc"
 ```
@@ -28,12 +36,17 @@ difference in those fields gets a separate process. For example:
 ```json
 "bortus": {
   "type": "local",
-  "command": ["/usr/bin/python3", "-B", "/home/brajam/repos/branconet-homelab/mcp-servers/bortus/launch.py"],
-  "cwd": "/home/brajam/repos/branconet-homelab/mcp-servers/bortus",
+  "command": ["py", "-3", "-B", "<repo>/mcp-servers/bortus/launch.py"],
+  "cwd": "<repo>/mcp-servers/bortus",
   "pool": true,
   "protocol": "2026-07-28"
 }
 ```
+
+Paths must be absolute in a config file, so `<repo>` is the full path of the
+checkout that owns the entry. Use `py -3` on Windows and the probed Python
+(`python3`, else `python`) elsewhere; a Windows checkout therefore differs
+from a WSL checkout and each gets its own pooled process, which is expected.
 
 | Server | What it does | Credentials (local, ignored) |
 | --- | --- | --- |
@@ -48,6 +61,9 @@ difference in those fields gets a separate process. For example:
 legacy handlers keep answering `initialize` clients unchanged.
 `_shared/read_only_media.py` is the bounded GET-only transport used by Plex
 and Seerr. `bortus` has its own dual-era implementation.
+
+Run these from the repository root. Use `py -3` on Windows and `python3`
+(or `python`) elsewhere — all test modules are standard library only.
 
 ```sh
 python3 -B -m unittest discover -s mcp-servers/_shared/tests -p 'test_*.py'

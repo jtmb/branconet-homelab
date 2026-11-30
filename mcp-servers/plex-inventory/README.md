@@ -1,6 +1,7 @@
 # Plex inventory MCP
 
-Run `/usr/bin/python3 -B server.py` over stdio. It imports
+Run `<python> -B server.py` over stdio (`py -3` on Windows, `python3` or
+`python` elsewhere). It imports
 `mcp-servers/_shared/read_only_media.py` (bounded GET-only transport) and
 `dual_era.py`. The ignored `.env` contains the existing
 `PLEX_TOKEN` and must be mode 0600. The adapter sends it only to the floating

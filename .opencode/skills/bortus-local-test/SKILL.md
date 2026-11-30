@@ -64,9 +64,9 @@ a deployment happened.
 
 ## References
 
-- `/home/brajam/repos/branconet-homelab/mcp-servers/bortus/README.md` — setup,
-  runner environment, exact limits.
-- `/home/brajam/repos/branconet-homelab/docs/planning/operations/02_DOMAIN_AND_PRODUCT_CONTRACTS.md`
+Paths below are relative to the repository root.
+
+- `mcp-servers/bortus/README.md` — setup, runner environment, exact limits.
+- `docs/planning/operations/02_DOMAIN_AND_PRODUCT_CONTRACTS.md`
   — tool contract, profile schema, result vocabulary.
-- `/home/brajam/repos/branconet-homelab/RULES.md` — agents own routine
-  testing; report what you verified.
+- `RULES.md` — agents own routine testing; report what you verified.

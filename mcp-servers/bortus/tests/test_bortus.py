@@ -27,6 +27,14 @@ from unittest import mock
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 
+if os.name != "posix":
+    # BORTUS enforces POSIX ownership, modes (0600) and an AF_UNIX Docker
+    # socket. Those checks have no Windows equivalent, so the contract this
+    # suite protects cannot be exercised there. Run it on Linux or WSL.
+    raise unittest.SkipTest(
+        "BORTUS requires POSIX file modes and AF_UNIX sockets; run on Linux or WSL"
+    )
+
 import engine
 import kube
 import policy

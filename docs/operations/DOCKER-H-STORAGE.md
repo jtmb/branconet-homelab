@@ -1,5 +1,10 @@
 # Local WSL Docker storage on H
 
+> **Retired for new output as of 2026-11-30.** New run output, receipts and
+> staging go to the checkout's `.artifacts/` tree (see `.artifacts/README.md`).
+> This document stays as the record of where earlier H-backed outputs live
+> and how that storage was sized; it is not guidance for new work.
+
 Owner: BORTUS Delivery and Cluster Operations. This is local development and
 review infrastructure, separate from the production Kubernetes runtimes.
 

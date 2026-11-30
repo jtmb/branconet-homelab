@@ -79,14 +79,15 @@ the exact commit and promotes `validated` for Flux.
 ## After pushing: publish with the checkout's own publisher
 
 Pushing `main` deploys nothing. Run the checkout's
-`scripts/local-publish.py` from WSL with the migration venv (Python 3.12,
-PyYAML 6.0.3) and a **fresh** stage for each commit. Verified 2026-11-19 for
-charts `0a5cf6f`, `9e6aa2c` and `6f8d1e9`:
+`scripts/local-publish.py` with a Linux Python that has PyYAML 6.0.3, and a
+**fresh** stage for each commit. The publisher refuses to run outside Linux,
+so use WSL or a Linux host for this step. Verified 2026-11-19 for charts
+`0a5cf6f`, `9e6aa2c` and `6f8d1e9`:
 
 ```bash
-C=/mnt/c/Users/james/AppData/Local/BORTUS/repos/branconet-charts
-V=/home/brajam/.local/share/branconet-migration/venv/bin/python
-S=/mnt/h/AgentArtifacts/projects/branconet/builds/wsl-artifact-store/files/local-charts-publisher
+C=${CHARTS_CHECKOUT:-/mnt/c/Users/james/AppData/Local/BORTUS/repos/branconet-charts}
+V=${PUBLISH_PYTHON:-python3}            # must be Linux Python with PyYAML 6.0.3
+S=$C/.artifacts/local-charts-publisher  # repo-local; replaces the retired H store
 SHA=<full 40-char sha, equal to local main, origin/main and remote main>
 ST=$S/local-charts-publish-$(python3 -c 'import secrets;print(secrets.token_hex(16))')
 cd $C

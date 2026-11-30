@@ -142,7 +142,7 @@ shows, and disconnect it after. Their private
 
 > **MANDATORY**: When you add a feature, change behavior, fix a bug, or rework architecture, you MUST check whether any doc in `docs/` needs updating — and if so, update it. Treat docs as part of the feature, not an afterthought.
 
-All documentation lives at **`docs/`** in the repo root (`/home/brajam/repos/branconet-homelab/docs/`). These are the source of truth that AGENTS.md summarizes. An LLM should read the relevant doc before working on that domain, and update it when changes are made.
+All documentation lives at **`docs/`** in the repository root. These are the source of truth that AGENTS.md summarizes. An LLM should read the relevant doc before working on that domain, and update it when changes are made.
 
 ### Docs Inventory
 

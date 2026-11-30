@@ -11,7 +11,13 @@ let dir, ca, cert, fingerprint
 const hash = data => createHash("sha256").update(data).digest("hex")
 before(() => {
   const root = process.env.BORTUS_ROTATION_TEST_TMP
-  assert.ok(root?.startsWith("/mnt/h/AgentArtifacts/projects/branconet/"))
+  // Scratch must stay inside the repository's .artifacts tree. The retired
+  // H store stays accepted so an older invocation keeps working.
+  const allowed = [
+    path.join(path.resolve(import.meta.dirname, "..", ".."), ".artifacts") + path.sep,
+    "/mnt/h/AgentArtifacts/projects/branconet/",
+  ]
+  assert.ok(root && allowed.some(prefix => path.resolve(root).startsWith(prefix)))
   dir = fs.mkdtempSync(path.join(root, "rotation-"))
   fs.chmodSync(dir, 0o700)
   const openssl = args => execFileSync("openssl", args, { stdio: "ignore", timeout: 10000 })

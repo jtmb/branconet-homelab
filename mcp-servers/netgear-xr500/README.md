@@ -1,11 +1,14 @@
 # Netgear XR500 MCP
 
 Local stdio adapter for the Branconet XR500, launched as
-`/usr/bin/python3 -B mcp-servers/netgear-xr500/server.py` from this repository.
+`<python> -B mcp-servers/netgear-xr500/server.py` from this repository, with
+`py -3` on Windows and `python3` (or `python`) elsewhere.
 
 Edit the local `.env` beside `server.py` to set `XR500_USERNAME` and
 `XR500_PASSWORD`. Enter the values literally after the equals sign, without
-shell quoting. Keep the file owned by your WSL user with permissions `0600`.
+shell quoting. Keep the file readable only by your own account (mode `0600`
+on Linux/WSL; on Windows the checkout's own user profile provides the
+boundary, so do not copy it anywhere shared).
 The server opens no listener and sends credentials only after the pinned HTTPS
 certificate matches.
 

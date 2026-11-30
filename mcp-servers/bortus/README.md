@@ -1,7 +1,15 @@
 # BORTUS MCP
 
 One stdio MCP for every managed repository, launched as
-`/usr/bin/python3 -B <this directory>/launch.py`.
+`<python> -B <this directory>/launch.py`, where `<python>` is `py -3` on
+Windows and `python3` (or `python`) elsewhere. Standard library only.
+
+**Platform:** this server needs a POSIX host. It talks to the container
+runtime over an `AF_UNIX` socket and enforces `0600` ownership on the
+credential files it reads, neither of which Windows provides. The entry may
+be registered from a Windows checkout, but connect and use it from a Linux or
+WSL session. Its test suite is therefore skipped on Windows for the same
+reason (`os.name != "posix"`), and runs fully under WSL.
 
 It serves two things:
 

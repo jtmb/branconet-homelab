@@ -1,7 +1,8 @@
 # Pi-hole DNS MCP
 
-Run the stdio server with
-`/usr/bin/python3 -B /home/brajam/repos/branconet-homelab/mcp-servers/pihole-dns/server.py`.
+Run the stdio server with `<python> -B mcp-servers/pihole-dns/server.py` from
+the repository root, using `py -3` on Windows and `python3` (or `python`)
+elsewhere.
 The server uses the floating DNS and HTTPS addresses. It verifies the HTTPS
 hostname with the Branconet public root certificate copied from the trusted
 Windows certificate store.

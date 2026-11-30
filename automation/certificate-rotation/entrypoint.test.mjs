@@ -8,7 +8,13 @@ import { fileURLToPath } from "node:url"
 test("ConfigMap-like symlink starts CLI and fails closed on absent enrollment, not silent exit0", () => {
   assert.equal(fs.existsSync("/controller/enrollment.json"), false)
   const root = process.env.BORTUS_ROTATION_TEST_TMP
-  assert.ok(root?.startsWith("/mnt/h/AgentArtifacts/projects/branconet/"))
+  // Scratch must stay inside the repository's .artifacts tree. The retired
+  // H store stays accepted so an older invocation keeps working.
+  const allowed = [
+    path.join(path.resolve(import.meta.dirname, "..", ".."), ".artifacts") + path.sep,
+    "/mnt/h/AgentArtifacts/projects/branconet/",
+  ]
+  assert.ok(root && allowed.some(prefix => path.resolve(root).startsWith(prefix)))
   const dir = fs.mkdtempSync(path.join(root, "entrypoint-"))
   const link = path.join(dir, "controller.mjs")
   try {
