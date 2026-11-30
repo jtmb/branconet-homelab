@@ -1,0 +1,41 @@
+# Line endings are pinned to LF so a Windows checkout (core.autocrlf=true)
+# stops reporting phantom modifications. Content is not rewritten by this
+# file; it only fixes what git stores and checks out.
+* text=auto eol=lf
+
+# Shell and Python entry points must stay LF even if a checkout would
+# otherwise convert them.
+*.sh text eol=lf
+*.py text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+Dockerfile text eol=lf
+
+# Genuine binaries: no conversion, no text diff.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.webp binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.pdf binary
+*.zip binary
+*.gz binary
+*.tgz binary
+*.tar binary
+*.ext4 binary
+*.img binary
+*.iso binary
+*.db binary
+*.sqlite binary
+*.jks binary
+*.keystore binary
+
+# PEM/DER keys and certificates are text (base64 armour) on purpose:
+# keeping them as text preserves reviewable diffs and lets .gitignore rules
+# and secret scanners see them. They are excluded by path, not by type.
