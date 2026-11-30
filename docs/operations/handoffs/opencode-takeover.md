@@ -54,8 +54,9 @@ The `opencode.json` MCP entries therefore use `py -3`.
   Windows checkout's absolute paths, keeping `pool`, `protocol: 2026-07-28`,
   the same order and `disabled: true`. `seerr-inventory` stays disabled.
   `instructions` now lists repo-relative `RULES.md`, `MEMORY.md` and this
-  handoff; the old `/home/brajam/repos/AGENTS.md` never existed and was
-  dropped.
+  handoff, plus `~/.config/opencode/docs/RULES.md`, which the harness merges
+  in when a session moves to this directory (a portable `~/` path); the old
+  `/home/brajam/repos/AGENTS.md` never existed and was dropped.
 - `mcp-servers/README.md` and the five server READMEs: repo-relative
   commands, a PowerShell connect example, and Windows interpreter probes.
 - Skills: `bortus-local-test` references are repo-relative;
@@ -95,9 +96,10 @@ runtime (AF_UNIX Docker socket, `0600` ownership), so connect it from WSL or
 Linux.
 
 **Pushes.** `6c98633b` (gitattributes), `39e81a22` (MCP port, skills, READMEs,
-tests, H note). Tip after push: `39e81a22`, matching
-`git ls-remote origin refs/heads/codex/seerr-cluster-security`. Nothing was
-force-pushed, tagged, or pushed to another branch.
+tests, H note), then this handoff commit. The branch tip is the handoff commit
+itself, confirmed equal to
+`git ls-remote origin refs/heads/codex/seerr-cluster-security` after the push.
+Nothing was force-pushed, tagged, or pushed to another branch.
 
 
 ## Start here — checkpoint 2026-11-20
