@@ -125,7 +125,10 @@ guarded run), `policy.py`, `kube.py`, `engine.py`, `launch.py`,
 `refresh-kubeconfig.py` and focused tests. It is registered per project in
 `opencode.json`, never globally; another repository may add the identical
 entry to its own `opencode.json` and then shares the same pooled process. Run its tests with
-`python3 -B -m unittest discover -s mcp-servers/bortus/tests -p 'test_*.py'`.
+`py -3 -B -m unittest discover -s mcp-servers/bortus/tests -p "test_*.py"` on Windows
+or `python3 -B -m unittest discover -s mcp-servers/bortus/tests -p 'test_*.py'`
+elsewhere. The suite needs a POSIX host (AF_UNIX Docker socket, `0600`
+ownership), so on Windows it skips with a stated reason.
 
 The LAN adapters `netgear-xr500`, `pihole-dns`, `plex-inventory` and
 `seerr-inventory` live beside it (moved from Veyra on 2026-11-19) and share
@@ -135,8 +138,10 @@ for Plex and Seerr). All five are pooled with a fixed `cwd` and the pinned
 `"disabled": true` by default: connect one per task as `mcp-servers/README.md`
 shows, and disconnect it after. Their private
 `.env` files are local and ignored. See
-`mcp-servers/README.md`; tests:
-`python3 -B -m unittest discover -s mcp-servers/_shared/tests -p 'test_*.py'`.
+`mcp-servers/README.md`; tests: run
+`py -3 -B -m unittest discover -s mcp-servers/_shared/tests -p "test_*.py"` on
+Windows or `python3 -B -m unittest discover -s mcp-servers/_shared/tests -p 'test_*.py'`
+elsewhere.
 
 ## Documentation (`docs/` at repo root)
 
@@ -534,4 +539,4 @@ forward; a handoff does not complete the full goal.
 
 ## Current OpenCode transfer instructions (2026-11-15)
 
-James requested this authoritative repository in WSL and imported this chat into OpenCode. Do not use subagents unless James explicitly changes that instruction. Read docs/operations/handoffs/opencode-takeover.md for the transfer status and legacy-path constraints.
+James requested this authoritative repository and imported this chat into OpenCode. The canonical checkout is the Windows one at `C:\Users\james\OneDrive\Documents\repos\branconet-homelab` (owner directive, 2026-11-30); the WSL checkout is a read-only fallback. Do not use subagents unless James explicitly changes that instruction. Read docs/operations/handoffs/opencode-takeover.md for the transfer status and legacy-path constraints.
